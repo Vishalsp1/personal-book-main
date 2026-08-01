@@ -29,8 +29,8 @@ class BookControllerTests {
     @BeforeEach
     void setup() {
         bookRepository.deleteAll();
-        bookRepository.save(new Book("lRtdEAAAQBAJ", "Spring in Action", "Craig Walls"));
-        bookRepository.save(new Book("12muzgEACAAJ", "Effective Java", "Joshua Bloch"));
+        bookRepository.save(new Book("lRtdEAAAQBAJ", "Spring in Action", "Craig Walls", pageCount));
+        bookRepository.save(new Book("12muzgEACAAJ", "Effective Java", "Joshua Bloch", pageCount));
     }
 
     @Test
