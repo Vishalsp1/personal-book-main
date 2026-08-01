@@ -1,0 +1,5 @@
+### Get all books
+GET http://localhost:8080/books
+
+### Add Effective Java
+POST http://localhost:8080/books/ka2VUBqHiWkC
