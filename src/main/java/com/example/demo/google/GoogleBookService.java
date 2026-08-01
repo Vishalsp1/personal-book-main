@@ -7,31 +7,34 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class GoogleBookService {
 
-    private final RestTemplate restTemplate;
+    private final RestTemplate restTemplate = new RestTemplate();
     private final String baseUrl;
 
-    public GoogleBookService(@Value("${google.books.base-url:https://www.googleapis.com/books/v1}") String baseUrl) {
-        this.restTemplate = new RestTemplate();
+    public GoogleBookService(
+            @Value("${google.books.base-url:https://www.googleapis.com/books/v1}")
+            String baseUrl) {
         this.baseUrl = baseUrl;
     }
 
-    // Search multiple books
+    // Search books
     public GoogleBook searchBooks(String query, Integer maxResults, Integer startIndex) {
-        return restTemplate.getForObject(
-                baseUrl + "/volumes?q={query}&maxResults={max}&startIndex={start}",
-                GoogleBook.class,
+
+        String url = String.format(
+                "%s/volumes?q=%s&maxResults=%d&startIndex=%d",
+                baseUrl,
                 query,
-                maxResults != null ? maxResults : 10,
-                startIndex != null ? startIndex : 0
+                maxResults == null ? 10 : maxResults,
+                startIndex == null ? 0 : startIndex
         );
+
+        return restTemplate.getForObject(url, GoogleBook.class);
     }
 
-    // Fetch a single book by Google ID
+    // Get a single book
     public GoogleBook.Item getBookById(String googleId) {
-        return restTemplate.getForObject(
-                baseUrl + "/volumes/{id}",
-                GoogleBook.Item.class,
-                googleId
-        );
+
+        String url = String.format("%s/volumes/%s", baseUrl, googleId);
+
+        return restTemplate.getForObject(url, GoogleBook.Item.class);
     }
 }
