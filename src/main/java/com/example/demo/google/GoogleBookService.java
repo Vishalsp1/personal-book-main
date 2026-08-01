@@ -36,5 +36,7 @@ public class GoogleBookService {
         String url = String.format("%s/volumes/%s", baseUrl, googleId);
 
         return restTemplate.getForObject(url, GoogleBook.Item.class);
+
     }
+
 }
