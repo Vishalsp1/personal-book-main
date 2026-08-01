@@ -11,5 +11,7 @@ public class DemoApplication {
 	}
     {
         System.out.println("demo");
+        System.out.println("demo");
+        System.out.println("demo");
     }
 }
