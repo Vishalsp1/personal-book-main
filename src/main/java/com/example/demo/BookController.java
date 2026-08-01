@@ -26,7 +26,7 @@ public class BookController {
         return bookRepository.findAll();
     }
     
-    @PostMapping("/{googleId}")
+    @PostMapping("/books/{googleId}")
     public ResponseEntity<Book> addBookByGoogleId(@PathVariable String googleId) {
         try {
             GoogleBook.Item googleItem = googleBookService.getBookById(googleId);
